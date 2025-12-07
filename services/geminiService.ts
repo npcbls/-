@@ -2,7 +2,9 @@ import { GoogleGenAI, Type } from "@google/genai";
 import { DetectionResult, IceType, ArmTool } from "../types";
 
 // Initialize Gemini Client
-const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+// Use fallback empty string to prevent immediate crash if API_KEY is missing in env. 
+// Valid auth is checked during API calls.
+const ai = new GoogleGenAI({ apiKey: process.env.API_KEY || "" });
 
 export const analyzeFrame = async (sceneDescription: string, imageBase64?: string): Promise<DetectionResult> => {
   // Simulate network latency for CNN processing time
