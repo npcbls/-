@@ -1,0 +1,9 @@
+{
+  "name": "Copy of 铁轨卫士 AI (RailGuard)",
+  "description": "基于Gemini视觉模型的自主铁路除冰无人机与机械臂控制系统",
+  "requestFramePermissions": [
+    "camera",
+    "microphone",
+    "geolocation"
+  ]
+}
